@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+jobs:
+  pnpm:
+    name: Mobile
+    uses: ResenhaCorp/.github/.github/workflows/pnpm.yml@main
+
+  sonar:
+    name: SonarQube
+    needs: pnpm
+    uses: ResenhaCorp/.github/.github/workflows/sonar.yml@main
+    with:
+      argumentos: -Dsonar.javascript.lcov.reportPaths=**/coverage/lcov.info -Dsonar.exclusions=**/__tests__/** -Dsonar.tests=. -Dsonar.test.inclusions=**/__tests__/**
+    secrets: inherit
