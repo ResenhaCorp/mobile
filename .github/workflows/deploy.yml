@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   app:
-    name: App
+    name: Deploy
     uses: ResenhaCorp/.github/.github/workflows/deploy-eas.yml@main
     with:
       ambiente: ${{ github.ref_type == 'tag' && 'producao' || 'homologacao' }}
