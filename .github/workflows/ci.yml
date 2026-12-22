@@ -10,11 +10,11 @@ permissions:
 
 jobs:
   pnpm:
-    name: Mobile
+    name: App
     uses: ResenhaCorp/.github/.github/workflows/pnpm.yml@main
 
   sonar:
-    name: SonarQube
+    name: Sonar
     needs: pnpm
     uses: ResenhaCorp/.github/.github/workflows/sonar.yml@main
     with:
