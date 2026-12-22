@@ -48,6 +48,46 @@ src/
 - Sem `any` e sem `!` para calar o compilador.
 - Comentário só para explicar o porquê.
 
+```
+match-rating/
+  index.ts
+  match-rating.tsx
+  styles.ts
+```
+
+```tsx
+import { Pressable, Text, View } from 'react-native'
+import { styles } from './styles'
+
+type MatchRatingProps = {
+  homeTeam: string
+  awayTeam: string
+  rating: number | null
+  isLive: boolean
+  onRate: () => void
+}
+
+export function MatchRating({ homeTeam, awayTeam, rating, isLive, onRate }: MatchRatingProps) {
+  const { wrapper, title, value, action } = styles({ isLive })
+
+  return (
+    <View className={wrapper()}>
+      <Text className={title()}>
+        {homeTeam} x {awayTeam}
+      </Text>
+      <Text className={value()}>{rating === null ? 'Sem nota' : `${rating} estrelas`}</Text>
+      <Pressable className={action()} accessibilityRole="button" accessibilityLabel="Dar nota" onPress={onRate}>
+        <Text>Dar nota</Text>
+      </Pressable>
+    </View>
+  )
+}
+```
+
+```ts
+export { MatchRating } from './match-rating'
+```
+
 ## Estilo (Tailwind + tailwind-variants)
 
 Cada componente tem um `styles.ts` com as partes nomeadas pelo papel e as variantes:
@@ -57,6 +97,8 @@ export const styles = tv({
   slots: {
     wrapper: 'rounded-xl bg-surface p-4',
     title: 'text-lg font-bold text-content',
+    value: 'text-sm text-content',
+    action: 'mt-3 rounded-lg bg-highlight px-4 py-2',
   },
   variants: {
     isLive: { true: { wrapper: 'border-2 border-highlight' } },
@@ -65,7 +107,7 @@ export const styles = tv({
 ```
 
 ```tsx
-const { wrapper, title } = styles({ isLive })
+const { wrapper, title, value, action } = styles({ isLive })
 ```
 
 - Cor, espaçamento, raio e fonte vêm do preset do `@resenhacorp/tokens`. Nada de cor solta
@@ -83,6 +125,32 @@ const { wrapper, title } = styles({ isLive })
 - **`useState`** para o estado de uma tela só.
 - Cada dado tem um dono só. Estado derivado é calculado na renderização, nunca com
   `useEffect` + `useState`.
+
+```ts
+export function useReviewQuery(matchId: string) {
+  return useQuery({
+    queryKey: ['reviews', matchId],
+    queryFn: () => fetchReview(matchId),
+  })
+}
+
+export function useCreateReviewMutation() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: createReview,
+    onSuccess: (review) => queryClient.setQueryData(['reviews', review.matchId], review),
+  })
+}
+```
+
+`fetchReview` e `createReview` vêm do cliente gerado do `openapi.yaml`. Estado derivado sai
+direto do dado, sem `useEffect`:
+
+```tsx
+const { data: review } = useReviewQuery(matchId)
+const hasReview = review !== undefined
+```
 
 ## Performance
 
@@ -115,6 +183,28 @@ No máximo 10 por função (`noExcessiveCognitiveComplexity` do Biome), como avi
   componente é testado pelo que a pessoa vê (`getByRole`, `getByLabelText`), sem snapshot.
 - Fluxos de tela com Maestro em `.maestro/`. Elemento usado num fluxo ganha `testID`.
 - Nome do teste em português, descrevendo a regra.
+
+```tsx
+import { render, screen, userEvent } from '@testing-library/react-native'
+import { MatchRating } from '../components/match-rating'
+
+describe('MatchRating', () => {
+  it('mostra "Sem nota" quando a pessoa ainda não deu nota', () => {
+    render(<MatchRating homeTeam="Bahia" awayTeam="Vitória" rating={null} isLive={false} onRate={jest.fn()} />)
+
+    expect(screen.getByText('Sem nota')).toBeOnTheScreen()
+  })
+
+  it('abre a nota ao tocar em dar nota', async () => {
+    const onRate = jest.fn()
+    render(<MatchRating homeTeam="Bahia" awayTeam="Vitória" rating={4} isLive={false} onRate={onRate} />)
+
+    await userEvent.press(screen.getByRole('button', { name: 'Dar nota' }))
+
+    expect(onRate).toHaveBeenCalledTimes(1)
+  })
+})
+```
 
 ## Comandos
 
