@@ -1,2 +1,4 @@
 allowBuilds:
   "@parcel/watcher": false
+overrides:
+  parse5: 8.1.1
