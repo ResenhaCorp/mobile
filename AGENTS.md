@@ -7,7 +7,7 @@ Orientação para agentes de IA (e pessoas) neste repositório. As regras gerais
 
 - App Expo (React Native, TypeScript); instala `@resenhacorp/tokens` e `@resenhacorp/api` com versão fixa.
 - pnpm. Lint e formatação: `pnpm exec biome check`. Tipos: `pnpm -r run typecheck`. Testes: `pnpm -r run test:coverage`.
-- Unitário com Jest (`jest-expo`) em `__tests__/`; fluxos de tela com Maestro em `.maestro/`.
+- Testes com Jest (`jest-expo`) em `__tests__/`, inclusive os fluxos. Mudança de tela é conferida no emulador ou simulador, com prints no PR.
 
 ## Regras
 

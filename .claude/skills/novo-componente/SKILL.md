@@ -38,7 +38,6 @@ Siga `docs/convencoes-de-codigo.md` (Pastas, Componentes, Estilo, Estado, Códig
 - Tocável é `Pressable` (ou um componente que o envolve), nunca `View` com `onPress`.
 - Todo controle tem `accessibilityLabel` e, quando o papel não é óbvio, `accessibilityRole`.
 - Ícone decorativo tem `accessible={false}`.
-- Elemento usado num fluxo do Maestro ganha `testID` (skill `fluxo-maestro`).
 
 ## 5. Teste
 
