@@ -35,14 +35,13 @@ git fetch origin && git switch -c feat/<resumo> origin/develop
 Classifique cada linha de "Critérios de teste":
 
 - Critério de regra ou de um componente: teste unitário (jest-expo com React Native Testing Library em `__tests__/`), com o nome igual ao critério.
-- Critério de fluxo da pessoa no app: fluxo do Maestro (skill `fluxo-maestro`). Ele roda no merge, não no PR: rode local se tiver simulador ou emulador e diga no PR se não rodou.
+- Critério de fluxo da pessoa no app: teste do Jest com a tela inteira renderizada e a API falsa. Confira também no emulador ou simulador, com prints no PR, e diga se não conferiu.
 - Rode e confirme que falham pelo motivo certo.
 - **Nunca afrouxe um critério para o teste passar.** Se o critério estiver errado, pare e pergunte.
 
 ## 5. Implementar
 
 - Componente ou tela: skill `novo-componente`.
-- Fluxo de tela no app: skill `fluxo-maestro`.
 - Só o que a issue pede. Regra nova que não está na issue, no glossário ou num ADR: pergunte.
 
 ## 6. Atacar

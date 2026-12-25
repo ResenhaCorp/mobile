@@ -181,7 +181,9 @@ No máximo 10 por função (`noExcessiveCognitiveComplexity` do Biome), como avi
 
 - Unitário com Jest (`jest-expo`) e React Native Testing Library em `__tests__/`. O
   componente é testado pelo que a pessoa vê (`getByRole`, `getByLabelText`), sem snapshot.
-- Fluxos de tela com Maestro em `.maestro/`. Elemento usado num fluxo ganha `testID`.
+- Fluxo da pessoa (ex.: palpitar) também é teste do Jest, com a tela inteira renderizada e a
+  API falsa.
+- Mudança de tela é conferida no emulador ou simulador, com prints de antes e depois no PR.
 - Nome do teste em português, descrevendo a regra.
 
 ```tsx
@@ -212,5 +214,4 @@ describe('MatchRating', () => {
 pnpm exec biome check
 pnpm -r run typecheck
 pnpm -r run test:coverage
-maestro test .maestro/
 ```
